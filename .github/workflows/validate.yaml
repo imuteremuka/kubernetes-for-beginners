@@ -1,0 +1,34 @@
+# Checks every manifest on each push / PR so viewers never get broken YAML
+name: Validate manifests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint YAML
+        run: |
+          pip install --quiet yamllint
+          yamllint .
+
+      - name: Validate against the Kubernetes schemas
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz
+          # kind-config.yaml is a kind file, not a Kubernetes object, so it is skipped
+          ./kubeconform -strict -summary \
+            -ignore-filename-pattern 'kind-config\.yaml' \
+            -ignore-filename-pattern '\.github/' \
+            -ignore-filename-pattern '\.yamllint\.yaml' \
+            .
+
+      - name: Check shell scripts
+        run: shellcheck 00-setup/*.sh
