@@ -1,0 +1,15 @@
+# Local kubeconfig copies and secrets - never commit these
+kubeconfig*
+*.kubeconfig
+.env
+*.pem
+*.key
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Helm (later lessons)
+charts/*.tgz
