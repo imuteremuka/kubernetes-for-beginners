@@ -1,0 +1,31 @@
+# A Pod with TWO containers that share storage and the network
+# - "writer" writes the current date into a shared file every 5 seconds
+# - "web" (nginx) serves that file
+# Apply with: kubectl apply -f 02-pods/multi-container-pod.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: two-containers
+  labels:
+    app: demo
+    lesson: "02"
+spec:
+  volumes:
+    - name: shared-html # an empty folder that lives as long as the Pod
+      emptyDir: {}
+  containers:
+    - name: web
+      image: nginx:1.29
+      ports:
+        - containerPort: 80
+      volumeMounts:
+        - name: shared-html
+          mountPath: /usr/share/nginx/html # nginx serves files from here
+    - name: writer
+      image: busybox:1.37
+      command: ["sh", "-c"]
+      args:
+        - while true; do echo "Hello from the writer container - $(date)" > /html/index.html; sleep 5; done
+      volumeMounts:
+        - name: shared-html
+          mountPath: /html # same volume, different path

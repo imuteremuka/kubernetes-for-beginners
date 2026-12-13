@@ -1,0 +1,12 @@
+# ⚠️ This Pod is broken ON PURPOSE - used in the debugging section of the lesson.
+# Your job: find out why it won't start, using kubectl describe and kubectl get events.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: broken-pod
+  labels:
+    lesson: "02"
+spec:
+  containers:
+    - name: web
+      image: nginx:9.99-does-not-exist # hint: does this tag exist?

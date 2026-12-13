@@ -1,0 +1,11 @@
+# Solution to exercise 3 - the image tag now exists
+apiVersion: v1
+kind: Pod
+metadata:
+  name: broken-pod
+  labels:
+    lesson: "02"
+spec:
+  containers:
+    - name: web
+      image: nginx:1.29 # fixed: a real, pinned tag

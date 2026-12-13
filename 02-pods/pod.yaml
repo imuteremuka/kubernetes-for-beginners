@@ -1,0 +1,15 @@
+# Your first Pod - one nginx web server container
+# Apply with: kubectl apply -f 02-pods/pod.yaml
+apiVersion: v1 # which version of the Kubernetes API this object uses
+kind: Pod # the type of object we're creating
+metadata:
+  name: my-first-pod # must be unique in the namespace
+  labels: # key/value tags - used to find and group objects
+    app: web
+    lesson: "02"
+spec: # the desired state: what we want this Pod to look like
+  containers:
+    - name: nginx # name of the container inside the Pod
+      image: nginx:1.29 # container image to run (always pin a version, never use :latest)
+      ports:
+        - containerPort: 80 # the port the app listens on (for documentation)
