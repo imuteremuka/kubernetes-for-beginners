@@ -13,3 +13,7 @@ Thumbs.db
 
 # Helm (later lessons)
 charts/*.tgz
+
+# Python
+__pycache__/
+*.pyc

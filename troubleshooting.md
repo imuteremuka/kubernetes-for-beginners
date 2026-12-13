@@ -19,8 +19,8 @@ kubectl logs <name> [--previous]     # 3. What did the app itself say?
 | `ImagePullBackOff` / `ErrImagePull` | Can't download the image | Typo in the image name or tag, the image is private, or no internet |
 | `CrashLoopBackOff` | Container keeps starting and crashing | `kubectl logs <pod> --previous` |
 | `Error` / `Completed` | Container exited (with an error, or normally) | Logs. Some images just run and exit |
-| `OOMKilled` | Ran out of memory | Raise the memory limit (lesson 10) |
-| `Running` but `0/1` READY | Readiness probe failing | `describe` → probe failures (lesson 09) |
+| `OOMKilled` | Ran out of memory | Raise the memory limit (lesson 11) |
+| `Running` but `0/1` READY | Readiness probe failing | `describe` → probe failures (lesson 10) |
 | `Terminating` for ever | Stuck deleting | `kubectl delete pod <name> --grace-period=0 --force` (last resort) |
 
 ## Setup and cluster problems (Windows / WSL2 / kind)

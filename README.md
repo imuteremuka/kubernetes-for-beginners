@@ -23,15 +23,25 @@ Do the lessons in order. Each one builds on the one before it.
 | 03 | Deployments & ReplicaSets | Self-healing, scaling and rolling updates | 🚧 planned |
 | 04 | Services | Giving pods a stable address, plus ClusterIP and NodePort | 🚧 planned |
 | 05 | ConfigMaps & Secrets | Keeping configuration out of your images | 🚧 planned |
-| 06 | Namespaces | Organising and isolating workloads | 🚧 planned |
-| 07 | Volumes & Storage | Keeping data when pods restart | 🚧 planned |
-| 08 | Ingress | Reaching your apps from outside the cluster with HTTP routing | 🚧 planned |
-| 09 | Health checks (probes) | Liveness, readiness and startup probes | 🚧 planned |
-| 10 | Resources & Autoscaling | Requests, limits and the Horizontal Pod Autoscaler | 🚧 planned |
-| 11 | RBAC & Security basics | Service accounts, roles and least privilege | 🚧 planned |
-| 12 | Helm | Packaging and installing apps with charts | 🚧 planned |
-| 13 | Managed Kubernetes (AKS / EKS) | Taking what you learned to the cloud | 🚧 planned |
-| 🏁 | Capstone project | Deploy a full app: frontend, API and database | 🚧 planned |
+| 06 | Namespaces | Organising and isolating workloads (dev and prod) | 🚧 planned |
+| 07 | Volumes & Storage | Keeping data when pods restart, PVCs, Redis as a StatefulSet | 🚧 planned |
+| 08 | Jobs, CronJobs & DaemonSets | One-off tasks, scheduled tasks, one Pod per node | 🚧 planned |
+| 09 | Ingress | Reaching your apps from outside the cluster with HTTP routing | 🚧 planned |
+| 10 | Health checks (probes) | Liveness, readiness and startup probes | 🚧 planned |
+| 11 | Resources & Autoscaling | Requests, limits and the Horizontal Pod Autoscaler | 🚧 planned |
+| 12 | RBAC & Security basics | Service accounts, roles and least privilege | 🚧 planned |
+| 13 | Helm | Packaging the demo app as a chart | 🚧 planned |
+| 14 | Kubernetes on Azure (AKS) | Deploying the chart to AKS ☁️ | 🚧 planned |
+| 15 | Kubernetes on AWS (EKS) | Deploying the same chart to EKS ☁️ | 🚧 planned |
+| 🏁 16 | Capstone project | Everything together: app + Redis + Ingress + HPA + Helm, local and cloud | 🚧 planned |
+
+📋 The detailed plan for every lesson is in the **[syllabus](docs/SYLLABUS.md)**.
+
+## 🎯 The demo app
+
+From lesson 03 onwards we deploy one [demo app](demo-app/) and upgrade it in every lesson.
+It shows its version, colour and the Pod that served each request, and it has buttons that crash
+it or load its CPU, so you can *see* Kubernetes heal and scale it.
 
 ## 📚 Reference
 
@@ -82,6 +92,7 @@ git checkout ep-02
 - 8 GB RAM minimum (16 GB recommended)
 - About 10 GB of free disk space
 - No prior Kubernetes knowledge. Knowing basic Docker helps but isn't required.
+- Lessons 14–15 only: an Azure subscription and an AWS account. **These lessons cost money**, so always run the clean-up step at the end.
 
 ## 🤝 Questions & feedback
 

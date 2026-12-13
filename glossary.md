@@ -36,10 +36,15 @@ Kubernetes words explained in plain language. The lesson in brackets is where ea
 | **Namespace** | A virtual folder inside the cluster for grouping and isolating resources. *(06)* |
 | **Volume** | Storage that a Pod's containers can use. *(02, 07)* |
 | **PersistentVolumeClaim (PVC)** | A Pod's request for storage that outlives the Pod. *(07)* |
-| **Ingress** | HTTP/HTTPS routing from outside the cluster to Services. *(08)* |
-| **Probe** | A health check: liveness (restart it?), readiness (send it traffic?), startup. *(09)* |
-| **Requests / Limits** | The minimum CPU and memory a container is guaranteed, and the maximum it can use. *(10)* |
-| **HPA** | Horizontal Pod Autoscaler. Adds or removes Pods based on load. *(10)* |
-| **RBAC** | Role-Based Access Control: who can do what in the cluster. *(11)* |
-| **Helm** | A package manager for Kubernetes apps ("charts"). *(12)* |
-| **AKS / EKS** | Managed Kubernetes on Azure and on AWS. *(13)* |
+| **StatefulSet** | Like a Deployment, but each Pod keeps a stable name and its own storage (databases). *(07)* |
+| **Job** | Runs Pods until a task finishes successfully, then stops. *(08)* |
+| **CronJob** | Runs a Job on a schedule, like cron on Linux. *(08)* |
+| **DaemonSet** | Runs one copy of a Pod on every node (log collectors, monitoring agents). *(08)* |
+| **Ingress** | HTTP/HTTPS routing from outside the cluster to Services. *(09)* |
+| **Probe** | A health check: liveness (restart it?), readiness (send it traffic?), startup. *(10)* |
+| **Requests / Limits** | The minimum CPU and memory a container is guaranteed, and the maximum it can use. *(11)* |
+| **HPA** | Horizontal Pod Autoscaler. Adds or removes Pods based on load. *(11)* |
+| **RBAC** | Role-Based Access Control: who can do what in the cluster. *(12)* |
+| **Helm** | A package manager for Kubernetes apps ("charts"). *(13)* |
+| **AKS** | Azure Kubernetes Service: managed Kubernetes on Azure. *(14)* |
+| **EKS** | Elastic Kubernetes Service: managed Kubernetes on AWS. *(15)* |
