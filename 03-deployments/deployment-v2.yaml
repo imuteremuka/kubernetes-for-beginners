@@ -1,0 +1,61 @@
+# The demo app, version 2.0 (green), run by a Deployment
+# Apply with: kubectl apply -f 03-deployments/deployment-v2.yaml
+# The ONLY differences from deployment.yaml: the image tag and the change-cause annotation
+apiVersion: apps/v1 # Deployments live in the "apps" API group
+kind: Deployment
+metadata:
+  name: demo-app
+  labels:
+    app: demo-app
+    lesson: "03"
+  annotations:
+    # Shown by "kubectl rollout history" so you know what each revision was
+    kubernetes.io/change-cause: "Update to version 2.0 (green)"
+spec:
+  replicas: 3 # DESIRED STATE: always keep 3 Pods running
+
+  # A new Pod must stay up for 10s before it counts as "available".
+  # Stops a Pod that crashes after a second from being treated as healthy.
+  # (Lesson 10 replaces this guesswork with proper readiness probes.)
+  minReadySeconds: 10
+
+  # Which Pods belong to this Deployment? Any Pod with these labels.
+  # Must match template.metadata.labels below, and can't be changed later.
+  selector:
+    matchLabels:
+      app: demo-app
+
+  # How to replace Pods during an update
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1 # at most 1 EXTRA Pod above "replicas" during an update
+      maxUnavailable: 0 # never go below 3 working Pods - zero downtime
+
+  # The Pod template: every Pod the Deployment creates is made from this
+  template:
+    metadata:
+      labels:
+        app: demo-app # must match the selector above
+        lesson: "03"
+    spec:
+      containers:
+        - name: demo-app
+          image: ghcr.io/imuteremuka/k8s-demo-app:2.0
+          ports:
+            - containerPort: 8080
+          env:
+            # The "downward API": Kubernetes tells the app about itself,
+            # so the web page can show which Pod and node served you
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName

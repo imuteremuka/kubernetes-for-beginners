@@ -55,7 +55,7 @@ flowchart LR
 
 ## Part 2: Running the app
 
-### 03 · Deployments & ReplicaSets
+### 03 · Deployments & ReplicaSets ✅
 - **Prerequisites:** 02
 - **Concepts:** Deployment → ReplicaSet → Pod, selectors, scaling, self-healing, rolling updates (`maxSurge`/`maxUnavailable`), `rollout status/history/undo`
 - **Demo app:** deploy `1.0` (blue) with 3 replicas, crash a Pod and watch it come back, update to `2.0` (green), deploy `3.0-broken`, **roll back**

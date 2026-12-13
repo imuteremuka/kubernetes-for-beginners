@@ -237,4 +237,4 @@ More help: [troubleshooting.md](../troubleshooting.md)
 
 ---
 
-**Next lesson → 03 · Deployments & ReplicaSets** *(coming soon)*
+**Next lesson → [03 · Deployments & ReplicaSets](../03-deployments/)**
