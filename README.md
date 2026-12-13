@@ -20,7 +20,7 @@ Do the lessons in order. Each one builds on the one before it.
 | 00 | [Setup](00-setup/) | Install WSL2, Docker, kubectl and kind, then create your first cluster | 🎥 *coming soon* |
 | 01 | [What is Kubernetes?](01-what-is-kubernetes/) | Why Kubernetes exists, cluster architecture, desired state | 🎥 *coming soon* |
 | 02 | [Pods](02-pods/) | The smallest unit in Kubernetes: create, inspect, debug and delete | 🎥 *coming soon* |
-| 03 | Deployments & ReplicaSets | Self-healing, scaling and rolling updates | 🚧 planned |
+| 03 | [Deployments & ReplicaSets](03-deployments/) | Self-healing, scaling, rolling updates and rollbacks | 🎥 *coming soon* |
 | 04 | Services | Giving pods a stable address, plus ClusterIP and NodePort | 🚧 planned |
 | 05 | ConfigMaps & Secrets | Keeping configuration out of your images | 🚧 planned |
 | 06 | Namespaces | Organising and isolating workloads (dev and prod) | 🚧 planned |
