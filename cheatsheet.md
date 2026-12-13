@@ -54,7 +54,7 @@ kubectl logs <pod> --previous             # logs from the last crash
 kubectl logs <pod> -c <container>         # pick a container in a multi-container pod
 kubectl exec -it <pod> -- sh              # shell inside the container
 kubectl port-forward pod/<pod> 8080:80    # test via http://localhost:8080
-kubectl top pods                          # CPU/memory (needs metrics-server, lesson 10)
+kubectl top pods                          # CPU/memory (needs metrics-server, lesson 11)
 ```
 
 ## Documentation built into kubectl

@@ -209,7 +209,7 @@ kind create cluster --config 00-setup/kind-config.yaml   # create it again
 | `docker: command not found` in Ubuntu | Docker Desktop → Settings → Resources → WSL Integration → turn on Ubuntu |
 | `kind create cluster` hangs or fails | Give Docker more memory, or restart Docker Desktop and try again |
 | `The connection to the server localhost:8080 was refused` | No cluster or context. Run `kind get clusters`, and create the cluster if it isn't listed |
-| Port 80 or 443 already in use | Stop whatever is using it (IIS, Skype, another web server), or remove those `extraPortMappings` from `kind-config.yaml` until lesson 08 |
+| Port 80 or 443 already in use | Stop whatever is using it (IIS, Skype, another web server), or remove those `extraPortMappings` from `kind-config.yaml` until lesson 09 |
 
 More help: [troubleshooting.md](../troubleshooting.md)
 

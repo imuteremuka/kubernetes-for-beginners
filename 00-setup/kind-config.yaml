@@ -16,10 +16,10 @@ nodes:
             node-labels: "ingress-ready=true"
     # Lets you reach the cluster from your Windows browser in later lessons
     extraPortMappings:
-      - containerPort: 80 # lesson 08 (Ingress) - http://localhost
+      - containerPort: 80 # lesson 09 (Ingress) - http://localhost
         hostPort: 80
         protocol: TCP
-      - containerPort: 443 # lesson 08 (Ingress) - https://localhost
+      - containerPort: 443 # lesson 09 (Ingress) - https://localhost
         hostPort: 443
         protocol: TCP
       - containerPort: 30080 # lesson 04 (Services) - NodePort -> http://localhost:30080
