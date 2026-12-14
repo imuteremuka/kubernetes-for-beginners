@@ -182,6 +182,77 @@ docker ps --format "table {{.Names}}\t{{.Status}}"
 
 ---
 
+## 📝 Study notes
+
+**The one thing to remember:** kind runs every Kubernetes node as a Docker container, and kubectl
+is how you talk to the cluster.
+
+### The four tools
+
+| Tool | What it is | Check it works |
+|------|------------|----------------|
+| WSL2 | A real Linux (Ubuntu) running inside Windows | `wsl -l -v` (in PowerShell) shows VERSION 2 |
+| Docker Desktop | Runs containers; kind builds the cluster out of them | `docker run --rm hello-world` |
+| kubectl | The command-line tool for talking to any Kubernetes cluster | `kubectl version --client` |
+| kind | Creates a whole Kubernetes cluster in Docker containers | `kind version` |
+
+### Commands to remember
+
+| Command | What it does |
+|---------|--------------|
+| `kind create cluster --config 00-setup/kind-config.yaml` | Creates the course cluster |
+| `kubectl get nodes` | Lists the nodes, which should all be Ready |
+| `kind get clusters` | Shows which clusters exist |
+| `kind delete cluster --name k8s-course` | Deletes the cluster (recreating takes about a minute) |
+
+### Key words
+
+- **Cluster:** a group of machines that Kubernetes runs as one system
+- **Node:** one machine in the cluster. In kind, each node is a Docker container
+- **Control plane:** the node that runs the cluster's "brain"
+- **Worker:** a node that runs your applications
+- **Context:** kubectl's saved connection to a cluster (ours is `kind-k8s-course`)
+
+### Quick quiz
+
+<details>
+<summary>1. Which window do you run almost every command in?</summary>
+
+The Ubuntu (WSL) terminal. Only `wsl --install` runs in PowerShell.
+
+</details>
+
+<details>
+<summary>2. How many nodes does the course cluster have, and what are they?</summary>
+
+Three: one control plane and two workers.
+
+</details>
+
+<details>
+<summary>3. Why do you see three containers in Docker Desktop after creating the cluster?</summary>
+
+kind runs each Kubernetes node as a Docker container.
+
+</details>
+
+<details>
+<summary>4. Docker works in PowerShell but not in Ubuntu. What's the fix?</summary>
+
+Docker Desktop → Settings → Resources → WSL Integration → turn on Ubuntu → Apply & restart.
+
+</details>
+
+<details>
+<summary>5. <code>kubectl get nodes</code> hangs after a reboot. What's the quickest fix?</summary>
+
+Delete the cluster and create it again: `kind delete cluster --name k8s-course`, then
+`kind create cluster --config 00-setup/kind-config.yaml`.
+
+</details>
+
+---
+
 ## Exercises
 
 1. Run `kubectl get pods -A`. These are the pods that Kubernetes itself runs. Which namespace are they in?
